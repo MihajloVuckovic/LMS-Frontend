@@ -3,6 +3,7 @@ import {environment} from "../../environments/environment.development";
 import {HttpClient, HttpParams} from "@angular/common/http";
 import {Teacher} from "../model/Teacher";
 import {Student} from "../model/Student";
+import {Page} from "../model/Page";
 
 @Injectable({
   providedIn: 'root'
@@ -30,20 +31,20 @@ export class TeacherService {
           params = params.set(key, filters[key]);
         }
       });
-      return this.http.get<Teacher[]>(`${this.apiUrl}/teacher`, { params });
+      return this.http.get<Page<Teacher>>(`${this.apiUrl}/teacher`, { params, withCredentials: true });
   }
   getOneTeacher(id:number){
-    return this.http.get<Teacher>(`${this.apiUrl}/teacher/${id}`);
+    return this.http.get<Teacher>(`${this.apiUrl}/teacher/${id}`, {withCredentials: true});
   }
 
   addTeacher(teacher: Teacher){
-    return this.http.post<Teacher>(`${this.apiUrl}/teacher`,teacher)
+    return this.http.post<Teacher>(`${this.apiUrl}/teacher`,{teacher}, {withCredentials: true})
   }
   updateTeacher(id:number, teacher: Teacher){
-    return this.http.put<Teacher>(`${this.apiUrl}/teacher/${id}`,teacher);
+    return this.http.put<Teacher>(`${this.apiUrl}/teacher/${id}`,{teacher}, {withCredentials: true});
   }
   removeTeacher(id:number){
-    return this.http.delete<Teacher>(`${this.apiUrl}/teacher/${id}`);
+    return this.http.delete<Teacher>(`${this.apiUrl}/teacher/${id}`, {withCredentials: true});
   }
   findAllStudentsOnSubject(
     page: number = 0,
@@ -63,6 +64,6 @@ export class TeacherService {
         params = params.set(key, filters[key]);
       }
     });
-    return this.http.get<Student[]>(`${this.apiUrl}/teacher/students`, { params });
+    return this.http.get<Page<Student>>(`${this.apiUrl}/teacher/students`, { params , withCredentials: true});
   }
 }

@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import {environment} from "../../environments/environment.development";
 import {HttpClient, HttpParams} from "@angular/common/http";
 import {Admin} from "../model/Admin";
+import {Page} from "../model/Page";
 
 @Injectable({
   providedIn: 'root'
@@ -28,19 +29,19 @@ export class AdminService {
         params = params.set(key, filters[key]);
       }
     });
-    return this.http.get<Admin[]>(`${this.apiUrl}/admin`, { params });
+    return this.http.get<Page<Admin>>(`${this.apiUrl}/admin`, { params, withCredentials: true });
   }
   getOneAdmin(id:number){
-    return this.http.get<Admin>(`${this.apiUrl}/admin/${id}`);
+    return this.http.get<Admin>(`${this.apiUrl}/admin/${id}`,{withCredentials: true});
   }
 
   addAdmin(admin: Admin){
-    return this.http.post<Admin>(`${this.apiUrl}/admin`,admin)
+    return this.http.post<Admin>(`${this.apiUrl}/admin`,{admin},{withCredentials: true})
   }
   updateAdmin(id:number, admin: Admin){
-    return this.http.put<Admin>(`${this.apiUrl}/admin/${id}`,admin);
+    return this.http.put<Admin>(`${this.apiUrl}/admin/${id}`,{admin}, {withCredentials: true});
   }
   removeAdmin(id:number){
-    return this.http.delete<Admin>(`${this.apiUrl}/admin/${id}`);
+    return this.http.delete<Admin>(`${this.apiUrl}/admin/${id}`,{withCredentials: true});
   }
 }

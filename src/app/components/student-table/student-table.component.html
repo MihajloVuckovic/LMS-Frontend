@@ -1,0 +1,33 @@
+<div>
+  <mat-form-field>
+    <input matInput [(ngModel)]="filters['subject']" placeholder="Subject Name">
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" (click)="getSubjects()">Filter</button>
+</div>
+
+<table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+
+  <ng-container matColumnDef="subject">
+    <th mat-header-cell *matHeaderCellDef> Subject </th>
+    <td mat-cell *matCellDef="let subject"> {{subject.name}} </td>
+  </ng-container>
+  <ng-container matColumnDef="syllabus">
+    <th mat-header-cell *matHeaderCellDef> Syllabus </th>
+    <td mat-cell *matCellDef="let subject"> {{subject.syllabus}} </td>
+  </ng-container>
+  <ng-container matColumnDef="ectsPoints">
+    <th mat-header-cell *matHeaderCellDef> ECTS Points </th>
+    <td mat-cell *matCellDef="let subject"> {{subject.ectsPoints}} </td>
+  </ng-container>
+  <ng-container matColumnDef="teacher">
+    <th mat-header-cell *matHeaderCellDef> Teacher </th>
+    <td mat-cell *matCellDef="let subject"> {{subject.teacher.firstName}} {{subject.teacher.lastName}} </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>
+
+<mat-paginator [pageSize]="pageSize" [pageIndex]="pageIndex" [length]="totalItems" (page)="onPageChange($event)">
+</mat-paginator>

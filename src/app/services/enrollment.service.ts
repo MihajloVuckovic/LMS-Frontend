@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import {environment} from "../../environments/environment.development";
 import {HttpClient, HttpParams} from "@angular/common/http";
 import {Enrollment} from "../model/Enrollment";
+import {Page} from "../model/Page";
 
 @Injectable({
   providedIn: 'root'
@@ -28,19 +29,19 @@ export class EnrollmentService {
         params = params.set(key, filters[key]);
       }
     });
-    return this.http.get<Enrollment[]>(`${this.apiUrl}/enrollment`, { params });
+    return this.http.get<Page<Enrollment>>(`${this.apiUrl}/enrollment`, { params, withCredentials: true });
   }
   getOneEnrollment(id:number){
-    return this.http.get<Enrollment>(`${this.apiUrl}/enrollment/${id}`);
+    return this.http.get<Enrollment>(`${this.apiUrl}/enrollment/${id}`,{withCredentials: true});
   }
 
   addEnrollment(enrollment: Enrollment){
-    return this.http.post<Enrollment>(`${this.apiUrl}/enrollment`,enrollment)
+    return this.http.post<Enrollment>(`${this.apiUrl}/enrollment`,{enrollment}, {withCredentials: true})
   }
   updateEnrollment(id:number, enrollment: Enrollment){
-    return this.http.put<Enrollment>(`${this.apiUrl}/enrollment/${id}`,enrollment);
+    return this.http.put<Enrollment>(`${this.apiUrl}/enrollment/${id}`,{enrollment}, {withCredentials: true});
   }
   removeEnrollment(id:number){
-    return this.http.delete<Enrollment>(`${this.apiUrl}/enrollment/${id}`);
+    return this.http.delete<Enrollment>(`${this.apiUrl}/enrollment/${id}`,{withCredentials: true});
   }
 }

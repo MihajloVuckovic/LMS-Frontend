@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import {environment} from "../../environments/environment.development";
 import {HttpClient, HttpParams} from "@angular/common/http";
 import {Faculty} from "../model/Faculty";
+import {Page} from "../model/Page";
 
 @Injectable({
   providedIn: 'root'
@@ -28,19 +29,19 @@ export class FacultyService {
         params = params.set(key, filters[key]);
       }
     });
-    return this.http.get<Faculty[]>(`${this.apiUrl}/faculty`, { params });
+    return this.http.get<Page<Faculty>>(`${this.apiUrl}/faculty`, { params, withCredentials: true });
   }
   getOneFaculty(id:number){
-    return this.http.get<Faculty>(`${this.apiUrl}/faculty/${id}`);
+    return this.http.get<Faculty>(`${this.apiUrl}/faculty/${id}`,{withCredentials: true});
   }
 
   addFaculty(faculty: Faculty){
-    return this.http.post<Faculty>(`${this.apiUrl}/faculty`,faculty)
+    return this.http.post<Faculty>(`${this.apiUrl}/faculty`,{faculty}, {withCredentials: true})
   }
   updateFaculty(id:number, faculty: Faculty){
-    return this.http.put<Faculty>(`${this.apiUrl}/faculty/${id}`,faculty);
+    return this.http.put<Faculty>(`${this.apiUrl}/faculty/${id}`,{faculty}, {withCredentials: true});
   }
   removeFaculty(id:number){
-    return this.http.delete<Faculty>(`${this.apiUrl}/faculty/${id}`);
+    return this.http.delete<Faculty>(`${this.apiUrl}/faculty/${id}`,{withCredentials: true});
   }
 }
