@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import {environment} from "../../environments/environment.development";
 import {HttpClient, HttpParams} from "@angular/common/http";
 import {Notification} from "../model/Notification";
+import {Page} from "../model/Page";
 
 @Injectable({
   providedIn: 'root'
@@ -28,19 +29,19 @@ export class NotificationService {
         params = params.set(key, filters[key]);
       }
     });
-    return this.http.get<Notification[]>(`${this.apiUrl}/notification`, { params });
+    return this.http.get<Page<Notification>>(`${this.apiUrl}/notification`, { params, withCredentials: true });
   }
   getOneNotification(id:number){
-    return this.http.get<Notification>(`${this.apiUrl}/notification/${id}`);
+    return this.http.get<Notification>(`${this.apiUrl}/notification/${id}`,{withCredentials: true});
   }
 
   addNotification(notification: Notification){
-    return this.http.post<Notification>(`${this.apiUrl}/notification`,notification)
+    return this.http.post<Notification>(`${this.apiUrl}/notification`,{notification}, {withCredentials: true})
   }
   updateNotification(id:number, notification: Notification){
-    return this.http.put<Notification>(`${this.apiUrl}/notification/${id}`,notification);
+    return this.http.put<Notification>(`${this.apiUrl}/notification/${id}`,{notification}, {withCredentials: true});
   }
   removeNotification(id:number){
-    return this.http.delete<Notification>(`${this.apiUrl}/notification/${id}`);
+    return this.http.delete<Notification>(`${this.apiUrl}/notification/${id}`,{withCredentials: true});
   }
 }

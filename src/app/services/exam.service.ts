@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import {environment} from "../../environments/environment.development";
 import {HttpClient, HttpParams} from "@angular/common/http";
 import {Exam} from "../model/Exam";
+import {Page} from "../model/Page";
 
 @Injectable({
   providedIn: 'root'
@@ -28,19 +29,19 @@ export class ExamService {
         params = params.set(key, filters[key]);
       }
     });
-    return this.http.get<Exam[]>(`${this.apiUrl}/exam`, { params });
+    return this.http.get<Page<Exam>>(`${this.apiUrl}/exam`, { params, withCredentials: true });
   }
   getOneExam(id:number){
-    return this.http.get<Exam>(`${this.apiUrl}/exam/${id}`);
+    return this.http.get<Exam>(`${this.apiUrl}/exam/${id}`,{withCredentials: true});
   }
 
   addExam(exam: Exam){
-    return this.http.post<Exam>(`${this.apiUrl}/exam`,exam)
+    return this.http.post<Exam>(`${this.apiUrl}/exam`,{exam},{withCredentials: true})
   }
   updateExam(id:number, exam: Exam){
-    return this.http.put<Exam>(`${this.apiUrl}/exam/${id}`,exam);
+    return this.http.put<Exam>(`${this.apiUrl}/exam/${id}`,{exam}, {withCredentials: true});
   }
   removeExam(id:number){
-    return this.http.delete<Exam>(`${this.apiUrl}/exam/${id}`);
+    return this.http.delete<Exam>(`${this.apiUrl}/exam/${id}`,{withCredentials: true});
   }
 }

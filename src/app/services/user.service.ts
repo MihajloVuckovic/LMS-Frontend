@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import {HttpClient, HttpParams} from "@angular/common/http";
 import {environment} from "../../environments/environment.development";
 import {User} from "../model/User";
+import {Page} from "../model/Page";
 
 @Injectable({
   providedIn: 'root'
@@ -29,25 +30,25 @@ export class UserService {
           params = params.set(key, filters[key]);
         }
       });
-      return this.http.get<User[]>(`${this.apiUrl}/user`, {params});
+      return this.http.get<Page<User>>(`${this.apiUrl}/user`, {params,withCredentials: true});
   }
   getOneUser(id:number){
-    return this.http.get<User>(`${this.apiUrl}/user/${id}`);
+    return this.http.get<User>(`${this.apiUrl}/user/${id}`,{withCredentials: true});
   }
 
   addUser(user: User){
-    return this.http.post<User>(`${this.apiUrl}/user`,user)
+    return this.http.post<User>(`${this.apiUrl}/user`,{user}, {withCredentials: true})
   }
   updateUser(id:number, user: User){
-    return this.http.put<User>(`${this.apiUrl}/user/${id}`,user);
+    return this.http.put<User>(`${this.apiUrl}/user/${id}`,{user}, {withCredentials: true});
   }
   removeUser(id:number){
-    return this.http.delete<User>(`${this.apiUrl}/user/${id}`);
+    return this.http.delete<User>(`${this.apiUrl}/user/${id}`,{withCredentials: true});
   }
   exportPdf(){
-    return this.http.get<any>(`${this.apiUrl}/user/export/pdf`);
+    return this.http.get<any>(`${this.apiUrl}/user/export/pdf`,{withCredentials: true});
   }
   exportMail(){
-    return this.http.get<any>(`${this.apiUrl}/user/export/email`);
+    return this.http.get<any>(`${this.apiUrl}/user/export/email`,{withCredentials: true});
   }
 }

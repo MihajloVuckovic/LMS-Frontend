@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import {environment} from "../../environments/environment.development";
 import {HttpClient, HttpParams} from "@angular/common/http";
 import {University} from "../model/University";
+import {Page} from "../model/Page";
 
 @Injectable({
   providedIn: 'root'
@@ -29,19 +30,19 @@ export class UniversityService {
           params = params.set(key, filters[key]);
         }
       });
-      return this.http.get<University[]>(`${this.apiUrl}/university`, {params});
+      return this.http.get<Page<University>>(`${this.apiUrl}/university`, {params,withCredentials: true});
   }
   getOneUniversity(id:number){
-    return this.http.get<University>(`${this.apiUrl}/university/${id}`);
+    return this.http.get<University>(`${this.apiUrl}/university/${id}`,{withCredentials: true});
   }
 
   addUniversity(university: University){
-    return this.http.post<University>(`${this.apiUrl}/university`,university)
+    return this.http.post<University>(`${this.apiUrl}/university`,{university}, {withCredentials: true})
   }
   updateUniversity(id:number, university: University){
-    return this.http.put<University>(`${this.apiUrl}/university/${id}`,university);
+    return this.http.put<University>(`${this.apiUrl}/university/${id}`,{university}, {withCredentials: true});
   }
   removeUniversity(id:number){
-    return this.http.delete<University>(`${this.apiUrl}/university/${id}`);
+    return this.http.delete<University>(`${this.apiUrl}/university/${id}`, {withCredentials: true});
   }
 }

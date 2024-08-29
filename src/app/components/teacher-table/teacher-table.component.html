@@ -1,0 +1,44 @@
+<div>
+  <mat-form-field>
+    <input matInput [(ngModel)]="filters['studentName']" placeholder="Student Name">
+  </mat-form-field>
+
+  <mat-form-field>
+    <input matInput [(ngModel)]="filters['studentLastName']" placeholder="Student Last Name">
+  </mat-form-field>
+
+  <mat-form-field>
+    <input matInput [(ngModel)]="filters['studentIndexNumber']" placeholder="Index Number">
+  </mat-form-field>
+
+  <mat-form-field>
+    <input matInput [(ngModel)]="filters['studentEnrollmentYear']" placeholder="Enrollment Year">
+  </mat-form-field>
+
+  <mat-form-field>
+    <input matInput [(ngModel)]="filters['studentAverageGrade']" placeholder="Average Grade">
+  </mat-form-field>
+
+  <mat-form-field>
+    <input matInput [(ngModel)]="filters['subject']" placeholder="Subject">
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" (click)="getStudents()">Filter</button>
+</div>
+
+<table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+  <ng-container matColumnDef="name">
+    <th mat-header-cell *matHeaderCellDef> Full name </th>
+    <td mat-cell *matCellDef="let student"> {{student.firstName}} {{student.lastName}} </td>
+  </ng-container>
+  <ng-container matColumnDef="indexNumber">
+    <th mat-header-cell *matHeaderCellDef> Index number </th>
+    <td mat-cell *matCellDef="let student"> {{student.indexNumber}} </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>
+
+<mat-paginator [pageSize]="pageSize" [pageIndex]="pageIndex" [length]="totalItems" (page)="onPageChange($event)">
+</mat-paginator>

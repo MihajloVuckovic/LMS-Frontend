@@ -1,0 +1,15 @@
+.login-form {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 20px;
+  color: cyan;
+}
+
+mat-card {
+  padding: 20px;
+}
+
+.error-message {
+  color: red;
+  margin-top: 10px;
+}

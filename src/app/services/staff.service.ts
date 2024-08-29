@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import {environment} from "../../environments/environment.development";
 import {HttpClient, HttpParams} from "@angular/common/http";
 import {Staff} from "../model/Staff";
+import {Page} from "../model/Page";
 
 @Injectable({
   providedIn: 'root'
@@ -28,19 +29,19 @@ export class StaffService {
         params = params.set(key, filters[key]);
       }
     });
-    return this.http.get<Staff[]>(`${this.apiUrl}/staff`, { params });
+    return this.http.get<Page<Staff>>(`${this.apiUrl}/staff`, { params, withCredentials: true });
   }
   getOneStaff(id:number){
-    return this.http.get<Staff>(`${this.apiUrl}/staff/${id}`);
+    return this.http.get<Staff>(`${this.apiUrl}/staff/${id}`,{withCredentials: true});
   }
 
   addStaff(staff: Staff){
-    return this.http.post<Staff>(`${this.apiUrl}/staff`,staff)
+    return this.http.post<Staff>(`${this.apiUrl}/staff`,{staff}, {withCredentials: true})
   }
   updateStaff(id:number, staff: Staff){
-    return this.http.put<Staff>(`${this.apiUrl}/staff/${id}`,staff);
+    return this.http.put<Staff>(`${this.apiUrl}/staff/${id}`,{staff}, {withCredentials: true});
   }
   removeStaff(id:number){
-    return this.http.delete<Staff>(`${this.apiUrl}/staff/${id}`);
+    return this.http.delete<Staff>(`${this.apiUrl}/staff/${id}`,{withCredentials: true});
   }
 }

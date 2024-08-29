@@ -12,9 +12,9 @@ export class LoginService {
   constructor(private http: HttpClient) { }
 
   login(user: User){
-    return this.http.post<any>(`${this.apiUrl}/login`, user, {observe: 'response'});
+    return this.http.post<any>(`${this.apiUrl}/login`, user, {observe: 'response', responseType: 'text' as 'json', withCredentials: true});
   }
   logout(){
-    return this.http.post<any>(`${this.apiUrl}/logout`, {});
+    return this.http.post<any>(`${this.apiUrl}/logout`, {}, {withCredentials: true});
   }
 }

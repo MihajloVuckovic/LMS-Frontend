@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import {environment} from "../../environments/environment.development";
 import {HttpClient, HttpParams} from "@angular/common/http";
 import {Course} from "../model/Course";
+import {Page} from "../model/Page";
 
 @Injectable({
   providedIn: 'root'
@@ -28,19 +29,19 @@ export class CourseService {
         params = params.set(key, filters[key]);
       }
     });
-    return this.http.get<Course[]>(`${this.apiUrl}/course`, { params });
+    return this.http.get<Page<Course>>(`${this.apiUrl}/course`, { params, withCredentials: true });
   }
   getOneCourse(id:number){
-    return this.http.get<Course>(`${this.apiUrl}/course/${id}`);
+    return this.http.get<Course>(`${this.apiUrl}/course/${id}`,{withCredentials: true});
   }
 
   addCourse(course: Course){
-    return this.http.post<Course>(`${this.apiUrl}/course`,course)
+    return this.http.post<Course>(`${this.apiUrl}/course`,{course},{withCredentials: true})
   }
   updateCourse(id:number, course: Course){
-    return this.http.put<Course>(`${this.apiUrl}/course/${id}`,course);
+    return this.http.put<Course>(`${this.apiUrl}/course/${id}`,{course}, {withCredentials: true});
   }
   removeCourse(id:number){
-    return this.http.delete<Course>(`${this.apiUrl}/course/${id}`);
+    return this.http.delete<Course>(`${this.apiUrl}/course/${id}`,{withCredentials: true});
   }
 }
