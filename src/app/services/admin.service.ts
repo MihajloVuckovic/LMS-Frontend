@@ -34,12 +34,11 @@ export class AdminService {
   getOneAdmin(id:number){
     return this.http.get<Admin>(`${this.apiUrl}/admin/${id}`,{withCredentials: true});
   }
-
   addAdmin(admin: Admin){
-    return this.http.post<Admin>(`${this.apiUrl}/admin`,{admin},{withCredentials: true})
+    return this.http.post<Admin>(`${this.apiUrl}/admin`,admin,{withCredentials: true})
   }
   updateAdmin(id:number, admin: Admin){
-    return this.http.put<Admin>(`${this.apiUrl}/admin/${id}`,{admin}, {withCredentials: true});
+    return this.http.put<Admin>(`${this.apiUrl}/admin/${id}`,admin, {withCredentials: true});
   }
   removeAdmin(id:number){
     return this.http.delete<Admin>(`${this.apiUrl}/admin/${id}`,{withCredentials: true});

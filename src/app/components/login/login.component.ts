@@ -8,6 +8,7 @@ import {MatProgressSpinner, MatProgressSpinnerModule} from "@angular/material/pr
 import {MatButton, MatButtonModule} from "@angular/material/button";
 import {MatInput, MatInputModule} from "@angular/material/input";
 import {NgIf} from "@angular/common";
+import {Role} from "../../model/Role";
 
 @Component({
   selector: 'app-login',
@@ -48,9 +49,8 @@ export class LoginComponent {
 
     this.loginService.login(this.loginForm.value).subscribe({
       next: (response) => {
-
         console.log('Login successful:', response);
-        this.router.navigate(['/teacherStudents']);
+        this.router.navigate(['teacherStudents']);
       },
       error: (error) => {
         console.error('Login error:', error);

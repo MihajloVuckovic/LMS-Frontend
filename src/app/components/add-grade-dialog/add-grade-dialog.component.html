@@ -1,0 +1,24 @@
+<h1 mat-dialog-title>Add Grade</h1>
+<div mat-dialog-content>
+  <form [formGroup]="gradeForm">
+    <mat-form-field appearance="fill">
+      <mat-label>Obtained Points</mat-label>
+      <input matInput formControlName="obtainedPoints">
+    </mat-form-field>
+    <mat-form-field appearance="fill">
+      <mat-label>Grade</mat-label>
+      <input matInput formControlName="grade">
+    </mat-form-field>
+    <mat-form-field appearance="fill">
+      <mat-label>Passed</mat-label>
+      <mat-select formControlName="passed">
+        <mat-option [value]=1>Yes</mat-option>
+        <mat-option [value]=0>No</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </form>
+</div>
+<div mat-dialog-actions>
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-button (click)="onSave()">Save</button>
+</div>

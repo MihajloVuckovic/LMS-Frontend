@@ -1,0 +1,32 @@
+<form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+  <mat-form-field appearance="fill">
+    <mat-label>Exam type</mat-label>
+    <input matInput formControlName="type" placeholder="Type">
+    <mat-error *ngIf="registerForm.get('type')?.hasError('required')">Exam type is required.</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Exam max points</mat-label>
+    <input matInput formControlName="maxPoints" placeholder="Max Points">
+    <mat-error *ngIf="registerForm.get('maxPoints')?.hasError('required')">Exam max points is required.</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Exam date</mat-label>
+    <input matInput [matDatepicker]="picker" formControlName="date" placeholder="Exam Date">
+    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+    <mat-error *ngIf="registerForm.get('date')?.hasError('required')">Exam date is required.</mat-error>
+  </mat-form-field>
+  <mat-form-field appearance="fill">
+    <mat-label>Subject</mat-label>
+    <input matInput formControlName="subject_id" placeholder="Subject">
+    <mat-error *ngIf="registerForm.get('subject_id')?.hasError('required')">Exam subject is requireds.</mat-error>
+  </mat-form-field>
+  <mat-form-field appearance="fill">
+    <mat-label>Student</mat-label>
+    <input matInput formControlName="student_id" placeholder="Student">
+    <mat-error *ngIf="registerForm.get('student_id')?.hasError('required')">Exam student is required.</mat-error>
+  </mat-form-field>
+  <button mat-raised-button color="primary" type="submit">Add evaluation instrument</button>
+</form>

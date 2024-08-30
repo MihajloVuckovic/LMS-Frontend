@@ -26,7 +26,7 @@ export class LogoutComponent {
         console.log('Logout successful');
         this.router.navigate(['/login']);
       },
-      error => {
+      (error: any) => {
         console.error('Logout error', error);
       }
     );

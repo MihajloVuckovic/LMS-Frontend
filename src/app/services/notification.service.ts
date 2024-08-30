@@ -36,10 +36,10 @@ export class NotificationService {
   }
 
   addNotification(notification: Notification){
-    return this.http.post<Notification>(`${this.apiUrl}/notification`,{notification}, {withCredentials: true})
+    return this.http.post<Notification>(`${this.apiUrl}/notification`,notification, {withCredentials: true})
   }
   updateNotification(id:number, notification: Notification){
-    return this.http.put<Notification>(`${this.apiUrl}/notification/${id}`,{notification}, {withCredentials: true});
+    return this.http.put<Notification>(`${this.apiUrl}/notification/${id}`,notification, {withCredentials: true});
   }
   removeNotification(id:number){
     return this.http.delete<Notification>(`${this.apiUrl}/notification/${id}`,{withCredentials: true});

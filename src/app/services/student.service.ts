@@ -37,10 +37,10 @@ export class StudentService {
   }
 
   addStudent(student: Student){
-    return this.http.post<Student>(`${this.apiUrl}/student`,{student},{withCredentials: true})
+    return this.http.post<Student>(`${this.apiUrl}/student`,student,{withCredentials: true})
   }
   updateStudent(id:number, student: Student){
-    return this.http.put<Student>(`${this.apiUrl}/student/${id}`,{student}, {withCredentials: true});
+    return this.http.put<Student>(`${this.apiUrl}/student/${id}`,student, {withCredentials: true});
   }
   removeStudent(id:number){
     return this.http.delete<Student>(`${this.apiUrl}/student/${id}`, {withCredentials: true});

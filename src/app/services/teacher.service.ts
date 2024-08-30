@@ -38,10 +38,10 @@ export class TeacherService {
   }
 
   addTeacher(teacher: Teacher){
-    return this.http.post<Teacher>(`${this.apiUrl}/teacher`,{teacher}, {withCredentials: true})
+    return this.http.post<Teacher>(`${this.apiUrl}/teacher`,teacher, {withCredentials: true})
   }
   updateTeacher(id:number, teacher: Teacher){
-    return this.http.put<Teacher>(`${this.apiUrl}/teacher/${id}`,{teacher}, {withCredentials: true});
+    return this.http.put<Teacher>(`${this.apiUrl}/teacher/${id}`,teacher, {withCredentials: true});
   }
   removeTeacher(id:number){
     return this.http.delete<Teacher>(`${this.apiUrl}/teacher/${id}`, {withCredentials: true});

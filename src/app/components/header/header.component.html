@@ -1,0 +1,55 @@
+<mat-toolbar color="primary">
+  <mat-toolbar-row>
+    <span class="navbar-title">
+      <a mat-button routerLink="/">Row 1</a>
+    </span>
+
+    <span class="spacer"></span>
+    <span>
+    <a mat-button routerLink="/universities">University</a>
+    <a mat-button routerLink="/faculties">Faculties</a>
+    <a mat-button routerLink="/courses">Courses</a>
+    <a mat-button routerLink="/subjects">Subjects</a>
+    <a mat-button routerLink="/studentSubjects">Students on a subject</a>
+    <a mat-button routerLink="/teacherStudents">Teachers students</a>
+    <a mat-button routerLink="/evaluationInstrument">Evaluation instrument</a>
+    </span>
+  </mat-toolbar-row>
+  <mat-toolbar-row>
+    <span class="navbar-title">
+      <a mat-button routerLink="/">Row 2</a>
+    </span>
+    <span class="spacer"></span>
+    <span>
+    <a mat-button routerLink="/examGrade">Grade exam</a>
+    <a mat-button routerLink="/enrollStudent">Enroll student</a>
+    <a mat-button routerLink="/teachers">Teachers</a>
+    <a mat-button routerLink="/registeredUsers">Registered users</a>
+    <a mat-button routerLink="/students">Students</a>
+    <a mat-button routerLink="/courseAdministration">Course administration</a>
+    <a mat-button routerLink="/universityAdministration">University administration</a>
+    <a mat-button routerLink="/facultyAdministration">Faculty administration</a>
+    </span>
+  </mat-toolbar-row>
+  <mat-toolbar-row>
+    <span class="navbar-title">
+      <a mat-button routerLink="/">Row 2</a>
+    </span>
+    <span class="spacer"></span>
+
+    <span>
+    <a mat-button routerLink="/exams">Exams</a>
+    <a mat-button routerLink="/staff">Staff</a>
+    <a mat-button routerLink="/enrollments">Enrollments</a>
+    <a mat-button routerLink="/notifications">Notifications</a>
+    <a mat-button routerLink="/register">Register</a>
+    </span>
+    <mat-menu #accountMenu="matMenu">
+      <button mat-menu-item routerLink="/profile">Profile</button>
+      <button mat-menu-item routerLink="/logout">Logout</button>
+    </mat-menu>
+    <button mat-icon-button [matMenuTriggerFor]="accountMenu">
+      <mat-icon>account_circle</mat-icon>
+    </button>
+  </mat-toolbar-row>
+</mat-toolbar>

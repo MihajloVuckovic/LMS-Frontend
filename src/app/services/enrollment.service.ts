@@ -36,10 +36,10 @@ export class EnrollmentService {
   }
 
   addEnrollment(enrollment: Enrollment){
-    return this.http.post<Enrollment>(`${this.apiUrl}/enrollment`,{enrollment}, {withCredentials: true})
+    return this.http.post<Enrollment>(`${this.apiUrl}/enrollment`,enrollment, {withCredentials: true})
   }
   updateEnrollment(id:number, enrollment: Enrollment){
-    return this.http.put<Enrollment>(`${this.apiUrl}/enrollment/${id}`,{enrollment}, {withCredentials: true});
+    return this.http.put<Enrollment>(`${this.apiUrl}/enrollment/${id}`,enrollment, {withCredentials: true});
   }
   removeEnrollment(id:number){
     return this.http.delete<Enrollment>(`${this.apiUrl}/enrollment/${id}`,{withCredentials: true});

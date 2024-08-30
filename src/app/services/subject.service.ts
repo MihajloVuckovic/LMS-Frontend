@@ -36,10 +36,10 @@ export class SubjectService {
   }
 
   addSubject(subject: Subject){
-    return this.http.post<Subject>(`${this.apiUrl}/subject`,{subject}, {withCredentials: true})
+    return this.http.post<Subject>(`${this.apiUrl}/subject`,subject, {withCredentials: true})
   }
   updateSubject(id:number, subject: Subject){
-    return this.http.put<Subject>(`${this.apiUrl}/subject/${id}`,{subject}, {withCredentials: true});
+    return this.http.put<Subject>(`${this.apiUrl}/subject/${id}`,subject, {withCredentials: true});
   }
   removeSubject(id:number){
     return this.http.delete<Subject>(`${this.apiUrl}/subject/${id}`, {withCredentials: true});

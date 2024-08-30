@@ -36,10 +36,10 @@ export class FacultyService {
   }
 
   addFaculty(faculty: Faculty){
-    return this.http.post<Faculty>(`${this.apiUrl}/faculty`,{faculty}, {withCredentials: true})
+    return this.http.post<Faculty>(`${this.apiUrl}/faculty`,faculty, {withCredentials: true})
   }
   updateFaculty(id:number, faculty: Faculty){
-    return this.http.put<Faculty>(`${this.apiUrl}/faculty/${id}`,{faculty}, {withCredentials: true});
+    return this.http.put<Faculty>(`${this.apiUrl}/faculty/${id}`,faculty, {withCredentials: true});
   }
   removeFaculty(id:number){
     return this.http.delete<Faculty>(`${this.apiUrl}/faculty/${id}`,{withCredentials: true});

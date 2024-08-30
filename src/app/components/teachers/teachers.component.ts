@@ -9,16 +9,19 @@ import {
   MatTableDataSource
 } from "@angular/material/table";
 import {Student} from "../../model/Student";
-import {TeacherService} from "../../services/teacher.service";
 import {MatPaginator, PageEvent} from "@angular/material/paginator";
+import {TeacherService} from "../../services/teacher.service";
 import {FormsModule} from "@angular/forms";
 import {MatFormField} from "@angular/material/form-field";
 import {MatButton} from "@angular/material/button";
 import {MatInput} from "@angular/material/input";
-import {HttpClient, HttpClientModule} from "@angular/common/http";
+import {Teacher} from "../../model/Teacher";
+import {AddGradeDialogComponent} from "../add-grade-dialog/add-grade-dialog.component";
+import {MatDialog} from "@angular/material/dialog";
+import {AddTeacherComponent} from "../add-teacher/add-teacher.component";
 
 @Component({
-  selector: 'app-teacher-table',
+  selector: 'app-teachers',
   standalone: true,
   imports: [
     FormsModule,
@@ -37,25 +40,25 @@ import {HttpClient, HttpClientModule} from "@angular/common/http";
     MatCellDef,
     MatHeaderCellDef
   ],
-  templateUrl: './teacher-table.component.html',
-  styleUrl: './teacher-table.component.css'
+  templateUrl: './teachers.component.html',
+  styleUrl: './teachers.component.css'
 })
-export class TeacherTableComponent {
-  dataSource = new MatTableDataSource<Student, MatPaginator>();
-  displayedColumns: string[] = ['name','indexNumber'];
+export class TeachersComponent {
+  dataSource = new MatTableDataSource<Teacher, MatPaginator>();
+  displayedColumns: string[] = ['name','title','employeeId'];
   filters: { [key: string]: string } = {};
   pageSize = 10;
   pageIndex = 0;
   totalItems = 0;
 
-  constructor(private teacherService: TeacherService) {}
+  constructor(private teacherService: TeacherService, private dialog: MatDialog) {}
 
   ngOnInit() {
-    this.getStudents();
+    this.getTeachers();
   }
 
-  getStudents() {
-    this.teacherService.findAllStudentsOnSubject(this.pageIndex, this.pageSize, 'id', 'asc', this.filters)
+  getTeachers() {
+    this.teacherService.getAllTeachers(this.pageIndex, this.pageSize, 'id', 'asc', this.filters)
       .subscribe(data => {
         this.dataSource.data = data.content;
         this.totalItems = data.totalElements;
@@ -65,6 +68,18 @@ export class TeacherTableComponent {
   onPageChange(event: PageEvent) {
     this.pageIndex = event.pageIndex;
     this.pageSize = event.pageSize;
-    this.getStudents();
+    this.getTeachers();
+  }
+  openAddTeacherDialog(): void {
+    const dialogRef = this.dialog.open(AddTeacherComponent, {
+      width: '250px',
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.getTeachers();
+        console.log('Teacher added:', result);
+      }
+    });
   }
 }

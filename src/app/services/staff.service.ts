@@ -36,10 +36,10 @@ export class StaffService {
   }
 
   addStaff(staff: Staff){
-    return this.http.post<Staff>(`${this.apiUrl}/staff`,{staff}, {withCredentials: true})
+    return this.http.post<Staff>(`${this.apiUrl}/staff`,staff, {withCredentials: true})
   }
   updateStaff(id:number, staff: Staff){
-    return this.http.put<Staff>(`${this.apiUrl}/staff/${id}`,{staff}, {withCredentials: true});
+    return this.http.put<Staff>(`${this.apiUrl}/staff/${id}`,staff, {withCredentials: true});
   }
   removeStaff(id:number){
     return this.http.delete<Staff>(`${this.apiUrl}/staff/${id}`,{withCredentials: true});

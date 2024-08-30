@@ -37,10 +37,10 @@ export class UserService {
   }
 
   addUser(user: User){
-    return this.http.post<User>(`${this.apiUrl}/user`,{user}, {withCredentials: true})
+    return this.http.post<User>(`${this.apiUrl}/user`,user, {withCredentials: true})
   }
   updateUser(id:number, user: User){
-    return this.http.put<User>(`${this.apiUrl}/user/${id}`,{user}, {withCredentials: true});
+    return this.http.put<User>(`${this.apiUrl}/user/${id}`,user, {withCredentials: true});
   }
   removeUser(id:number){
     return this.http.delete<User>(`${this.apiUrl}/user/${id}`,{withCredentials: true});

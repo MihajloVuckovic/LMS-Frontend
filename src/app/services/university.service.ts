@@ -37,10 +37,10 @@ export class UniversityService {
   }
 
   addUniversity(university: University){
-    return this.http.post<University>(`${this.apiUrl}/university`,{university}, {withCredentials: true})
+    return this.http.post<University>(`${this.apiUrl}/university`,university, {withCredentials: true})
   }
   updateUniversity(id:number, university: University){
-    return this.http.put<University>(`${this.apiUrl}/university/${id}`,{university}, {withCredentials: true});
+    return this.http.put<University>(`${this.apiUrl}/university/${id}`,university, {withCredentials: true});
   }
   removeUniversity(id:number){
     return this.http.delete<University>(`${this.apiUrl}/university/${id}`, {withCredentials: true});

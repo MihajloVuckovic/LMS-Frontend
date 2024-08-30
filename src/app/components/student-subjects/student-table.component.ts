@@ -17,7 +17,7 @@ import {MatInput} from "@angular/material/input";
 import {MatButton} from "@angular/material/button";
 
 @Component({
-  selector: 'app-student-table',
+  selector: 'app-student-subjects',
   standalone: true,
   imports: [
     MatFormField,

@@ -36,10 +36,10 @@ export class CourseService {
   }
 
   addCourse(course: Course){
-    return this.http.post<Course>(`${this.apiUrl}/course`,{course},{withCredentials: true})
+    return this.http.post<Course>(`${this.apiUrl}/course`,course,{withCredentials: true})
   }
   updateCourse(id:number, course: Course){
-    return this.http.put<Course>(`${this.apiUrl}/course/${id}`,{course}, {withCredentials: true});
+    return this.http.put<Course>(`${this.apiUrl}/course/${id}`,course, {withCredentials: true});
   }
   removeCourse(id:number){
     return this.http.delete<Course>(`${this.apiUrl}/course/${id}`,{withCredentials: true});

@@ -1,0 +1,19 @@
+<form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+
+  <mat-form-field appearance="fill">
+    <mat-label>Course</mat-label>
+    <input matInput formControlName="course_id" placeholder="Course">
+    <mat-error *ngIf="registerForm.get('course_id')?.hasError('required')">Course is required.</mat-error>
+  </mat-form-field>
+  <mat-form-field appearance="fill">
+    <mat-label>Student</mat-label>
+    <input matInput formControlName="student_id" placeholder="Student">
+    <mat-error *ngIf="registerForm.get('student_id')?.hasError('required')">Student is required.</mat-error>
+  </mat-form-field>
+  <mat-form-field appearance="fill">
+    <mat-label>Enrollment year</mat-label>
+    <input matInput formControlName="year" placeholder="Enrollment year">
+    <mat-error *ngIf="registerForm.get('year')?.hasError('required')">Enrollment year is required.</mat-error>
+  </mat-form-field>
+  <button mat-raised-button color="primary" type="submit">Enroll</button>
+</form>
