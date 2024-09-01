@@ -1,0 +1,41 @@
+<h1 mat-dialog-title>Update Student</h1>
+<div mat-dialog-content>
+  <form [formGroup]="studentForm">
+    <mat-form-field appearance="fill">
+      <mat-label>Password</mat-label>
+      <input matInput formControlName="password" type="password">
+    </mat-form-field>
+    <mat-form-field appearance="fill">
+      <mat-label>First name</mat-label>
+      <input matInput formControlName="firstName">
+    </mat-form-field>
+    <mat-form-field appearance="fill">
+      <mat-label>Last name</mat-label>
+      <input matInput formControlName="lastName">
+    </mat-form-field>
+    <mat-form-field appearance="fill">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email">
+    </mat-form-field>
+    <mat-form-field appearance="fill">
+      <mat-label>Average Grade</mat-label>
+      <input matInput formControlName="averageGrade">
+    </mat-form-field>
+    <mat-form-field appearance="fill">
+      <mat-label>ECTS Points</mat-label>
+      <input matInput formControlName="ectsPoints">
+    </mat-form-field>
+    <mat-form-field appearance="fill">
+      <mat-label>Enrollment Year</mat-label>
+      <input matInput formControlName="enrollmentYear">
+    </mat-form-field>
+    <mat-form-field appearance="fill">
+      <mat-label>Index Number</mat-label>
+      <input matInput formControlName="indexNumber">
+    </mat-form-field>
+  </form>
+</div>
+<div mat-dialog-actions>
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-button (click)="onSave()">Save</button>
+</div>

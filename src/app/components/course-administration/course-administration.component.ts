@@ -18,6 +18,9 @@ import {MatButton} from "@angular/material/button";
 import {MatFormField} from "@angular/material/form-field";
 import {MatInput} from "@angular/material/input";
 import {FormsModule, ReactiveFormsModule} from "@angular/forms";
+import {UpdateSubjectComponent} from "../update-subject/update-subject.component";
+import {UpdateCourseComponent} from "../update-course/update-course.component";
+import {AddCourseComponent} from "../add-course/add-course.component";
 
 @Component({
   selector: 'app-course-administration',
@@ -45,7 +48,7 @@ import {FormsModule, ReactiveFormsModule} from "@angular/forms";
 })
 export class CourseAdministrationComponent {
   dataSource = new MatTableDataSource<Course, MatPaginator>();
-  displayedColumns: string[] = ['name','description','faculty'];
+  displayedColumns: string[] = ['name','description','faculty', 'actions'];
   filters: { [key: string]: string } = {};
   pageSize = 10;
   pageIndex = 0;
@@ -71,7 +74,7 @@ export class CourseAdministrationComponent {
     this.getCourses();
   }
   openAddCoursesDialog(): void {
-    const dialogRef = this.dialog.open(AddTeacherComponent, {
+    const dialogRef = this.dialog.open(AddCourseComponent, {
       width: '250px',
     });
 
@@ -79,6 +82,19 @@ export class CourseAdministrationComponent {
       if (result) {
         this.getCourses();
         console.log('Course added:', result);
+      }
+    });
+  }
+  openUpdateCourseDialog(course: any): void {
+    const dialogRef = this.dialog.open(UpdateCourseComponent, {
+      width: '250px',
+      data: { course }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.getCourses();
+        console.log('Course updated:', result);
       }
     });
   }

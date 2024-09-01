@@ -15,6 +15,9 @@ import {AddTeacherComponent} from "../add-teacher/add-teacher.component";
 import {University} from "../../model/University";
 import {UniversityService} from "../../services/university.service";
 import {MatButton} from "@angular/material/button";
+import {UpdateSubjectComponent} from "../update-subject/update-subject.component";
+import {UpdateUniversityComponent} from "../update-university/update-university.component";
+import {AddUniversityComponent} from "../add-university/add-university.component";
 
 @Component({
   selector: 'app-university-administration',
@@ -38,7 +41,7 @@ import {MatButton} from "@angular/material/button";
 })
 export class UniversityAdministrationComponent {
   dataSource = new MatTableDataSource<University, MatPaginator>();
-  displayedColumns: string[] = ['name','address'];
+  displayedColumns: string[] = ['name','address','actions'];
   filters: { [key: string]: string } = {};
   pageSize = 10;
   pageIndex = 0;
@@ -64,7 +67,7 @@ export class UniversityAdministrationComponent {
     this.getUniversities();
   }
   openAddUniversityDialog(): void {
-    const dialogRef = this.dialog.open(AddTeacherComponent, {
+    const dialogRef = this.dialog.open(AddUniversityComponent, {
       width: '250px',
     });
 
@@ -72,6 +75,19 @@ export class UniversityAdministrationComponent {
       if (result) {
         this.getUniversities();
         console.log('University added:', result);
+      }
+    });
+  }
+  openUpdateUniversityDialog(university: any): void {
+    const dialogRef = this.dialog.open(UpdateUniversityComponent, {
+      width: '250px',
+      data: { university }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.getUniversities();
+        console.log('University updated:', result);
       }
     });
   }

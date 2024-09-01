@@ -24,7 +24,12 @@
     <th mat-header-cell *matHeaderCellDef> Employee ID </th>
     <td mat-cell *matCellDef="let teacher"> {{teacher.employeeId}}</td>
   </ng-container>
-
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef> Actions </th>
+    <td mat-cell *matCellDef="let teacher">
+      <button mat-button (click)="openUpdateTeacherDialog(teacher)">Update</button>
+    </td>
+  </ng-container>
   <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
   <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
 </table>

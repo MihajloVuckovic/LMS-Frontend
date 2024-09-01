@@ -79,7 +79,7 @@ export class GradeExamComponent {
 
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-
+        this.getExams();
         console.log('Grade added:', result);
       }
     });

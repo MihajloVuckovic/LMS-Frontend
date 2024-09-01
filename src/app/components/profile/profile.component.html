@@ -1,1 +1,70 @@
-<p>profile works!</p>
+<div class="profile-container">
+  <mat-card *ngIf="dataSource && isAdmin">
+    <mat-card-header>
+      <mat-card-title>{{dataSource.role}}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p><strong>Name:</strong> {{dataSource.firstName}} {{dataSource.lastName}}</p>
+      <p><strong>Email:</strong> {{dataSource.email}}</p>
+      <p><strong>Username:</strong> {{dataSource.username}}</p>
+      <p><strong>Employee ID:</strong> {{dataSource.employeeId}}</p>
+      <button mat-button (click)="openUpdateAdminDialog(dataSource)">Update</button>
+      <button mat-button (click)="deleteUser(dataSource.id)">Delete account</button>
+    </mat-card-content>
+  </mat-card>
+  <mat-card *ngIf="dataSource && isTeacher">
+    <mat-card-header>
+      <mat-card-title>{{dataSource.role}}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p><strong>Name:</strong> {{dataSource.firstName}} {{dataSource.lastName}}</p>
+      <p><strong>Email:</strong> {{dataSource.email}}</p>
+      <p><strong>Username:</strong> {{dataSource.username}}</p>
+      <p><strong>Title:</strong> {{dataSource.title}}</p>
+      <p><strong>Employee ID:</strong> {{dataSource.employeeId}}</p>
+      <button mat-button (click)="openUpdateTeacherDialog(dataSource)">Update</button>
+      <button mat-button (click)="deleteUser(dataSource.id)">Delete account</button>
+    </mat-card-content>
+  </mat-card>
+  <mat-card *ngIf="dataSource && isStaff">
+    <mat-card-header>
+      <mat-card-title>{{dataSource.role}}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p><strong>Name:</strong> {{dataSource.firstName}} {{dataSource.lastName}}</p>
+      <p><strong>Email:</strong> {{dataSource.email}}</p>
+      <p><strong>Username:</strong> {{dataSource.username}}</p>
+      <p><strong>Employee ID:</strong> {{dataSource.employeeId}}</p>
+      <p><strong>Position:</strong> {{dataSource.position}}</p>
+      <button mat-button (click)="openUpdateStaffDialog(dataSource)">Update</button>
+      <button mat-button (click)="deleteUser(dataSource.id)">Delete account</button>
+    </mat-card-content>
+  </mat-card>
+  <mat-card *ngIf="dataSource && isRegistered">
+    <mat-card-header>
+      <mat-card-title>{{dataSource.role}}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p><strong>Name:</strong> {{dataSource.firstName}} {{dataSource.lastName}}</p>
+      <p><strong>Email:</strong> {{dataSource.email}}</p>
+      <p><strong>Username:</strong> {{dataSource.username}}</p>
+      <button mat-button (click)="openUserUpdateDialog(dataSource)">Update</button>
+      <button mat-button (click)="deleteUser(dataSource.id)">Delete account</button>
+    </mat-card-content>
+  </mat-card>
+  <mat-card *ngIf="dataSource && isStudent">
+    <mat-card-header>
+      <mat-card-title>{{dataSource.role}}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p><strong>Name:</strong> {{dataSource.firstName}} {{dataSource.lastName}}</p>
+      <p><strong>Email:</strong> {{dataSource.email}}</p>
+      <p><strong>Username:</strong> {{dataSource.username}}</p>
+      <p><strong>Average grade:</strong> {{dataSource.averageGrade}}</p>
+      <p><strong>ECTS Points:</strong> {{dataSource.ectsPoints}}</p>
+      <p><strong>Index number:</strong> {{dataSource.indexNumber}}</p>
+      <button mat-button (click)="openUpdateStudentDialog(dataSource)">Update</button>
+      <button mat-button (click)="deleteUser(dataSource.id)">Delete account</button>
+    </mat-card-content>
+  </mat-card>
+</div>

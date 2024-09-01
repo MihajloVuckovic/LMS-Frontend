@@ -19,6 +19,8 @@ import {MatButton} from "@angular/material/button";
 import {MatFormField} from "@angular/material/form-field";
 import {MatInput} from "@angular/material/input";
 import {FormsModule, ReactiveFormsModule} from "@angular/forms";
+import {UpdateSubjectComponent} from "../update-subject/update-subject.component";
+import {UpdateStudentComponent} from "../update-student/update-student.component";
 
 @Component({
   selector: 'app-students',
@@ -46,7 +48,7 @@ import {FormsModule, ReactiveFormsModule} from "@angular/forms";
 })
 export class StudentsComponent {
   dataSource = new MatTableDataSource<Student, MatPaginator>();
-  displayedColumns: string[] = ['name','indexNumber', 'averageGrade'];
+  displayedColumns: string[] = ['name','indexNumber', 'averageGrade', 'actions'];
   filters: { [key: string]: string } = {};
   pageSize = 10;
   pageIndex = 0;
@@ -80,6 +82,19 @@ export class StudentsComponent {
       if (result) {
         console.log('Student added:', result);
         this.getStudents();
+      }
+    });
+  }
+  openUpdateStudentDialog(student: any): void {
+    const dialogRef = this.dialog.open(UpdateStudentComponent, {
+      width: '250px',
+      data: { student }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.getStudents();
+        console.log('Student updated:', result);
       }
     });
   }

@@ -19,6 +19,8 @@ import {MatFormField} from "@angular/material/form-field";
 import {MatInput} from "@angular/material/input";
 import {FormsModule, ReactiveFormsModule} from "@angular/forms";
 import {AddStaffComponent} from "../add-staff/add-staff.component";
+import {UpdateSubjectComponent} from "../update-subject/update-subject.component";
+import {UpdateStaffComponent} from "../update-staff/update-staff.component";
 
 @Component({
   selector: 'app-staff',
@@ -46,7 +48,7 @@ import {AddStaffComponent} from "../add-staff/add-staff.component";
 })
 export class StaffComponent {
   dataSource = new MatTableDataSource<Staff, MatPaginator>();
-  displayedColumns: string[] = ['name','position','employeeId'];
+  displayedColumns: string[] = ['name','position','employeeId','actions'];
   filters: { [key: string]: string } = {};
   pageSize = 10;
   pageIndex = 0;
@@ -80,6 +82,19 @@ export class StaffComponent {
       if (result) {
         this.getStaff();
         console.log('Staff added:', result);
+      }
+    });
+  }
+  openUpdateStaffDialog(staff: any): void {
+    const dialogRef = this.dialog.open(UpdateStaffComponent, {
+      width: '250px',
+      data: { staff }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.getStaff();
+        console.log('Staff member updated:', result);
       }
     });
   }

@@ -31,7 +31,7 @@ export class AddStaffComponent {
   constructor(
     private fb: FormBuilder,
     private staffService: StaffService,
-    public dialogRef: MatDialogRef<AddGradeDialogComponent>,
+    public dialogRef: MatDialogRef<AddStaffComponent>,
   ) {
     this.staffForm = this.fb.group({
       username: ['', [Validators.required, Validators.minLength(3)]],

@@ -19,6 +19,8 @@ import {Teacher} from "../../model/Teacher";
 import {AddGradeDialogComponent} from "../add-grade-dialog/add-grade-dialog.component";
 import {MatDialog} from "@angular/material/dialog";
 import {AddTeacherComponent} from "../add-teacher/add-teacher.component";
+import {UpdateSubjectComponent} from "../update-subject/update-subject.component";
+import {UpdateTeacherComponent} from "../update-teacher/update-teacher.component";
 
 @Component({
   selector: 'app-teachers',
@@ -45,7 +47,7 @@ import {AddTeacherComponent} from "../add-teacher/add-teacher.component";
 })
 export class TeachersComponent {
   dataSource = new MatTableDataSource<Teacher, MatPaginator>();
-  displayedColumns: string[] = ['name','title','employeeId'];
+  displayedColumns: string[] = ['name','title','employeeId','actions'];
   filters: { [key: string]: string } = {};
   pageSize = 10;
   pageIndex = 0;
@@ -79,6 +81,19 @@ export class TeachersComponent {
       if (result) {
         this.getTeachers();
         console.log('Teacher added:', result);
+      }
+    });
+  }
+  openUpdateTeacherDialog(teacher: Teacher): void {
+    const dialogRef = this.dialog.open(UpdateTeacherComponent, {
+      width: '250px',
+      data: { teacher }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.getTeachers();
+        console.log('Teacher updated:', result);
       }
     });
   }

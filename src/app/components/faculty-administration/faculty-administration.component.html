@@ -16,6 +16,12 @@
     <th mat-header-cell *matHeaderCellDef> City </th>
     <td mat-cell *matCellDef="let faculty"> {{faculty.city}}</td>
   </ng-container>
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef> Actions </th>
+    <td mat-cell *matCellDef="let faculty">
+      <button mat-button (click)="openUpdateFacultyDialog(faculty)">Update</button>
+    </td>
+  </ng-container>
 
   <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
   <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>

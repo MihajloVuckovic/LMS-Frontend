@@ -1,0 +1,33 @@
+<form [formGroup]="notificationForm" (ngSubmit)="onSubmit()" class="notification-form">
+  <mat-form-field appearance="fill">
+    <mat-label>Content</mat-label>
+    <input matInput formControlName="content" placeholder="Content">
+    <mat-error *ngIf="notificationForm.get('content')?.hasError('required')">Content is required.</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Title</mat-label>
+    <input matInput formControlName="title" placeholder="Title">
+    <mat-error *ngIf="notificationForm.get('title')?.hasError('required')">Title is required.</mat-error>
+  </mat-form-field>
+
+<!--  <mat-form-field appearance="fill">-->
+<!--    <mat-label>Date</mat-label>-->
+<!--    <input matInput formControlName="date" placeholder="Date">-->
+<!--    <mat-error *ngIf="notificationForm.get('date')?.hasError('required')">Date is required.</mat-error>-->
+<!--  </mat-form-field>-->
+
+  <mat-form-field appearance="fill">
+    <mat-label>User ID</mat-label>
+    <input matInput formControlName="user_id" placeholder="User ID">
+    <mat-error *ngIf="notificationForm.get('user_id')?.hasError('required')">User ID is required.</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Course ID</mat-label>
+    <input matInput formControlName="course_id" placeholder="Course ID">
+    <mat-error *ngIf="notificationForm.get('course_id')?.hasError('required')">Course ID is required.</mat-error>
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" type="submit">Add notification</button>
+</form>

@@ -26,6 +26,10 @@ import {AddStudentComponent} from "./components/add-student/add-student.componen
 import {AddAdminComponent} from "./components/add-admin/add-admin.component";
 import {AdminsComponent} from "./components/admins/admins.component";
 import {StaffComponent} from "./components/staff/staff.component";
+import {NotificationCardsComponent} from "./components/notification-cards/notification-cards.component";
+import {SubjectAdministrationComponent} from "./components/subject-administration/subject-administration.component";
+import {ProfileComponent} from "./components/profile/profile.component";
+import {AddNotificationComponent} from "./components/add-notification/add-notification.component";
 
 export const routes: Routes = [
   {path: 'teacherStudents', component: TeacherTableComponent},
@@ -46,10 +50,13 @@ export const routes: Routes = [
   {path: 'students', component:StudentsComponent},
   {path: 'admins', component:AdminsComponent},
   {path: 'staff', component:StaffComponent},
+  {path: 'notifications', component: NotificationCardsComponent},
+  {path: 'subjectAdministration', component: SubjectAdministrationComponent},
   {path: 'courseAdministration', component:CourseAdministrationComponent},
   {path: 'universityAdministration', component: UniversityAdministrationComponent},
   {path: 'facultyAdministration', component:FacultyAdministrationComponent},
-
-  {path: '', redirectTo: '/login', pathMatch: 'full'},
+  {path: 'profile', component:ProfileComponent},
+  {path: 'addNotification', component:AddNotificationComponent},
+  {path: '', redirectTo: '/universities', pathMatch: 'full'},
   {path: 'logout', component:LogoutComponent}
 ];

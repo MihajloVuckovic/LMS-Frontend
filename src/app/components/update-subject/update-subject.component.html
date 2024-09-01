@@ -1,0 +1,29 @@
+<h1 mat-dialog-title>Update Subject</h1>
+<div mat-dialog-content>
+  <form [formGroup]="subjectForm">
+    <mat-form-field appearance="fill">
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="name">
+    </mat-form-field>
+    <mat-form-field appearance="fill">
+      <mat-label>Syllabus</mat-label>
+      <input matInput formControlName="syllabus">
+    </mat-form-field>
+    <mat-form-field appearance="fill">
+      <mat-label>Course ID</mat-label>
+      <input matInput formControlName="course_id">
+    </mat-form-field>
+    <mat-form-field appearance="fill">
+      <mat-label>Teacher ID</mat-label>
+      <input matInput formControlName="teacher_id">
+    </mat-form-field>
+    <mat-form-field appearance="fill">
+      <mat-label>ECTS Points</mat-label>
+      <input matInput formControlName="ectsPoints">
+    </mat-form-field>
+  </form>
+</div>
+<div mat-dialog-actions>
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-button (click)="onSave()">Save</button>
+</div>

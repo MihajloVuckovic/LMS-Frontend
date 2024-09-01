@@ -12,8 +12,6 @@
     <input matInput [(ngModel)]="filters['username']" placeholder="User Username">
   </mat-form-field>
 
-
-
   <button mat-raised-button color="primary" (click)="getUsers()">Filter</button>
 </div>
 <mat-paginator [pageSize]="pageSize" [pageIndex]="pageIndex" [length]="totalItems" (page)="onPageChange($event)">

@@ -31,7 +31,7 @@ export class AddAdminComponent {
   constructor(
     private fb: FormBuilder,
     private adminService: AdminService,
-    public dialogRef: MatDialogRef<AddGradeDialogComponent>,
+    public dialogRef: MatDialogRef<AddAdminComponent>,
   ) {
     this.adminForm = this.fb.group({
       username: ['', [Validators.required, Validators.minLength(3)]],

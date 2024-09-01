@@ -1,0 +1,15 @@
+<div class="course-container">
+  <mat-card *ngFor="let notification of dataSource">
+    <mat-card-header>
+      <mat-card-title>{{notification.title}}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p><strong>Content:</strong> {{notification.content}}</p>
+      <p><strong>Date:</strong> {{notification.date}}</p>
+      <p><strong>Course:</strong> {{notification.course.name}}</p>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<mat-paginator [pageSize]="pageSize" [pageIndex]="pageIndex" [length]="totalItems" (page)="onPageChange($event)">
+</mat-paginator>

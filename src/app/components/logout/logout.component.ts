@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import {ChangeDetectorRef, Component} from '@angular/core';
 import {LoginService} from "../../services/login.service";
 import {Router} from "@angular/router";
 import {MatCard, MatCardContent} from "@angular/material/card";
+import {HeaderComponent} from "../header/header.component";
 
 @Component({
   selector: 'app-logout',
@@ -23,6 +24,9 @@ export class LogoutComponent {
   logout(): void {
     this.loginService.logout().subscribe(
       () => {
+        localStorage.removeItem('role');
+        localStorage.removeItem('isLoggedIn');
+        localStorage.removeItem('user_id')
         console.log('Logout successful');
         this.router.navigate(['/login']);
       },
